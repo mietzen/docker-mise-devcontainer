@@ -20,7 +20,7 @@ jobs:
           token: ${{ steps.generate-token.outputs.token }}
       - id: new-release
         run: |
-          REMOTE_DOCKER_VERSION=$(curl -fs https://api.github.com/repos/moby/moby/releases/latest | jq -r '.tag_name // empty' 2>/dev/null | sed 's/^v//' || true)
+          REMOTE_DOCKER_VERSION=$(curl -fs https://api.github.com/repos/moby/moby/releases/latest | jq -r '.tag_name // empty' 2>/dev/null | sed -E 's/^(docker-)?v//' || true)
           LOCAL_DOCKER_VERSION=$(cat DOCKER_VERSION)
           if [ -z "${REMOTE_DOCKER_VERSION}" ] || [ "${REMOTE_DOCKER_VERSION}" = "${LOCAL_DOCKER_VERSION}" ]; then
             echo "release=FALSE" >> $GITHUB_OUTPUT
